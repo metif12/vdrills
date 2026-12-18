@@ -23,22 +23,23 @@ fn new_app() !App {
 	}
 }
 
-fn (mut app App) run(args []string) ! {
+fn (mut app App) run(args []string) !int {
 	if args.len == 0 {
 		app.cmd_welcome()!
-		return
+		return 0
 	}
 	cmd := args[0]
 	rest := args[1..]
 	match cmd {
-		'run' { app.cmd_run(rest)! }
+		'run' { return app.cmd_run(rest)! }
 		'watch' { app.cmd_watch(rest)! }
 		'hint' { app.cmd_hint(rest)! }
 		'list' { app.cmd_list()! }
-		'verify' { app.cmd_verify()! }
+		'verify' { return app.cmd_verify()! }
 		'reset' { app.cmd_reset(rest)! }
 		else { return error('unknown command `${cmd}`. Run `vdrills help`.') }
 	}
+	return 0
 }
 
 fn (app App) next_exercise() ?Exercise {
@@ -115,12 +116,13 @@ fn (mut app App) check(ex Exercise) bool {
 	return true
 }
 
-fn (mut app App) cmd_run(args []string) ! {
+fn (mut app App) cmd_run(args []string) !int {
 	ex := app.resolve(args)!
 	println('Checking `${ex.name}`...\n')
 	if !app.check(ex) {
-		return error('exercise `${ex.name}` is not done yet')
+		return 1
 	}
+	return 0
 }
 
 fn (app App) cmd_hint(args []string) ! {
@@ -142,7 +144,7 @@ fn (app App) cmd_list() ! {
 	}
 }
 
-fn (mut app App) cmd_verify() ! {
+fn (mut app App) cmd_verify() !int {
 	mut remaining := []Exercise{}
 	for ex in app.exercises {
 		if !app.state.is_done(ex.name) {
@@ -151,7 +153,7 @@ fn (mut app App) cmd_verify() ! {
 	}
 	if remaining.len == 0 {
 		println('Nothing to verify - all exercises are completed.')
-		return
+		return 0
 	}
 	mut passed := 0
 	mut failed := []string{}
@@ -165,8 +167,10 @@ fn (mut app App) cmd_verify() ! {
 	}
 	println('\n${passed}/${remaining.len} remaining exercises passed.')
 	if failed.len > 0 {
-		return error('${failed.len} exercise(s) still failing: ${failed.join(', ')}')
+		println(failure('${failed.len} exercise(s) still failing: ${failed.join(', ')}'))
+		return 1
 	}
+	return 0
 }
 
 fn (mut app App) cmd_reset(args []string) ! {
