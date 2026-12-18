@@ -10,6 +10,9 @@ it, save, and `vdrills` checks it and moves you to the next one.
 
 - [V](https://github.com/vlang/v) 0.5.x
 
+On Windows, if V was built from source (so it has no bundled SQLite), run
+`v run <VROOT>/vlib/db/sqlite/install_thirdparty_sqlite.vsh` once before the SQLite track.
+
 ## Quick start
 
 ```sh
