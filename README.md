@@ -2,7 +2,7 @@
 
 Learn V by fixing small programs.
 
-`vdrills` is a rustlings-style course for the [V language](https://vlang.io): 60 short
+`vdrills` is a rustlings-style course for the [V language](https://vlang.io): 70 short
 exercises, grouped by topic, each one a tiny program that does not work yet. You fix
 it, save, and `vdrills` checks it and moves you to the next one.
 
@@ -70,7 +70,8 @@ The exercises go from the very basics to V-specific features:
 - generics, interfaces, closures, iteration, `match`
 - testing, concurrency (spawn, channels, shared/lock), JSON
 - comptime, memory/pointers, C interop
-- three capstone quizzes
+- datatypes, encoding, crypto, regex, SQLite, time
+- four capstone quizzes
 
 ## Contributing
 

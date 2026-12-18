@@ -1,0 +1,14 @@
+// `hex.encode` turns bytes into a hex string, two characters per
+// byte, and `hex.decode` turns it back.
+
+import encoding.hex
+
+fn main() {
+	data := [u8(0xde), 0xad, 0xbe, 0xef]
+	encoded := hex.encode(data)
+	println('hex: ${encoded}')
+	assert encoded == 'deadbeef'
+	decoded := hex.decode(encoded)!
+	assert decoded == data
+	println('decoded ${decoded.len} bytes')
+}

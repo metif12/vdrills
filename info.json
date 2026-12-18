@@ -358,5 +358,65 @@
         "path":  "25_quizzes/quiz3.v",
         "mode":  "run",
         "hint":  "1 .. 3 stops before 3. Use a range that includes 3."
+    },
+    {
+        "name":  "datatypes1",
+        "path":  "26_datatypes/datatypes1.v",
+        "mode":  "run",
+        "hint":  "Stack.push needs a mutable stack, and Stack.pop returns a result. Declare the stack with `mut` and handle the pop result with `or { ... }`."
+    },
+    {
+        "name":  "datatypes2",
+        "path":  "26_datatypes/datatypes2.v",
+        "mode":  "run",
+        "hint":  "A queue serves from the front. `last` returns the back element; use `peek` to see the next item without removing it."
+    },
+    {
+        "name":  "encoding1",
+        "path":  "27_encoding/encoding1.v",
+        "mode":  "run",
+        "hint":  "`decode_str` expects the base64 text, not the original message. Decode the value returned by `encode_str`."
+    },
+    {
+        "name":  "encoding2",
+        "path":  "27_encoding/encoding2.v",
+        "mode":  "run",
+        "hint":  "The params struct of `hex.encode` defaults to lowercase output. Drop the `uppercase: true` argument so it matches \u0027deadbeef\u0027."
+    },
+    {
+        "name":  "crypto1",
+        "path":  "28_crypto/crypto1.v",
+        "mode":  "run",
+        "hint":  "Hashing is case-sensitive, so \u0027HELLO\u0027 has a different digest than \u0027hello\u0027. Pass `input` to `sha256.hexhash` unchanged."
+    },
+    {
+        "name":  "regex1",
+        "path":  "29_regex/regex1.v",
+        "mode":  "run",
+        "hint":  "`\\d` matches one digit, so \u002766\u0027 becomes two matches. Add `+` to match one or more digits as a whole number."
+    },
+    {
+        "name":  "sqlite1",
+        "path":  "30_sqlite/sqlite1.v",
+        "mode":  "run",
+        "hint":  "A \u0027:memory:\u0027 database belongs to its connection: a second connection starts empty. Query the `db` that created the table instead of opening another one."
+    },
+    {
+        "name":  "sqlite2",
+        "path":  "30_sqlite/sqlite2.v",
+        "mode":  "run",
+        "hint":  "`UPDATE` without a `WHERE` clause changes every row. Add `WHERE item = \u0027book\u0027` so only the book order gets the new quantity."
+    },
+    {
+        "name":  "time1",
+        "path":  "31_time/time1.v",
+        "mode":  "run",
+        "hint":  "`unix()` returns seconds, not milliseconds. Compare it with the seconds value, or use `unix_milli()` when you mean milliseconds."
+    },
+    {
+        "name":  "quiz4",
+        "path":  "32_quizzes/quiz4.v",
+        "mode":  "run",
+        "hint":  "Sort the digests before removing duplicates: equal digests are only adjacent once the list is ordered."
     }
 ]
