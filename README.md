@@ -42,6 +42,10 @@ exercise file and run it again.
 Exercise names can be abbreviated as long as the prefix is unambiguous, e.g.
 `vdrills run variables1`.
 
+Colored output is disabled automatically when `NO_COLOR` is set (see
+[no-color.org](https://no-color.org)) or when the terminal does not support
+colors.
+
 ## How an exercise works
 
 Every exercise ends with this line:

@@ -1,6 +1,7 @@
 module main
 
 import os
+import time
 import x.json2
 
 // smoke builds the vdrills CLI and walks through the real user flow in a
@@ -19,6 +20,10 @@ struct Exercise {
 struct CmdResult {
 	output    string
 	exit_code int
+}
+
+struct SmokeState {
+	done []string
 }
 
 fn main() {
@@ -60,7 +65,43 @@ fn main() {
 	again := run(exe, ['run', first.name], course)
 	check(again.exit_code != 0, 'reset did not restore the exercise')
 
-	println('smoke test passed: init, list, hint, run (fail), solve, run (pass), reset')
+	watch(root, exe, course, first)
+
+	println('smoke test passed: init, list, hint, run (fail), solve, run (pass), reset, watch')
+}
+
+// watch starts `vdrills watch`, solves the exercise on disk, and waits for the
+// watcher to record it in the progress state. The output is a pipe we never
+// read, so the state file is the observable result.
+fn watch(root string, exe string, course string, ex Exercise) {
+	mut p := os.new_process(exe)
+	p.set_args(['watch', ex.name])
+	p.set_work_folder(course)
+	p.set_redirect_stdio()
+	p.run()
+	time.sleep(1 * time.second)
+	solve(root, course, ex)
+	mut completed := false
+	for _ in 0 .. 40 {
+		time.sleep(250 * time.millisecond)
+		if ex.name in load_state(course).done {
+			completed = true
+			break
+		}
+	}
+	p.signal_kill()
+	p.wait()
+	p.close()
+	check(completed, 'watch did not complete `${ex.name}` after the file changed')
+}
+
+fn load_state(course string) SmokeState {
+	path := os.join_path(course, '.vdrills', 'state.json')
+	if !os.exists(path) {
+		return SmokeState{}
+	}
+	raw := os.read_file(path) or { return SmokeState{} }
+	return json2.decode[SmokeState](raw) or { SmokeState{} }
 }
 
 fn check(ok bool, message string) {
