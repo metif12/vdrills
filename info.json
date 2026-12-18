@@ -418,5 +418,77 @@
         "path":  "32_quizzes/quiz4.v",
         "mode":  "run",
         "hint":  "Sort the digests before removing duplicates: equal digests are only adjacent once the list is ordered."
+    },
+    {
+        "name":  "math1",
+        "path":  "33_math/math1.v",
+        "mode":  "run",
+        "hint":  "math.min returns the smaller value and math.max the larger one, and math.pow takes (base, exponent). Swap the min/max calls and fix the exponent order."
+    },
+    {
+        "name":  "math2",
+        "path":  "33_math/math2.v",
+        "mode":  "run",
+        "hint":  "20! is a product, not a sum: multiply each i into the big.Integer accumulator. big.integer_from_int converts a plain int."
+    },
+    {
+        "name":  "sorting1",
+        "path":  "34_sorting/sorting1.v",
+        "mode":  "run",
+        "hint":  ".sorted() returns a copy and leaves nums untouched; call .sort() on a mut slice to reorder it in place."
+    },
+    {
+        "name":  "sorting2",
+        "path":  "34_sorting/sorting2.v",
+        "mode":  "run",
+        "hint":  "The comparator must return a negative number when a should come first. Return a.age - b.age instead of b.age - a.age."
+    },
+    {
+        "name":  "hash1",
+        "path":  "35_hash/hash1.v",
+        "mode":  "run",
+        "hint":  "sum64_string produces a 64-bit hash, but the expected hex value is the 32-bit one. Use fnv1a.sum32_string."
+    },
+    {
+        "name":  "hash2",
+        "path":  "35_hash/hash2.v",
+        "mode":  "run",
+        "hint":  "Create the hasher once before the loop so every write extends the same state. finish() then returns the hash of all chunks."
+    },
+    {
+        "name":  "compress1",
+        "path":  "36_compress/compress1.v",
+        "mode":  "run",
+        "hint":  "zlib.decompress expects the bytes that zlib.compress produced. Decompress `compressed`, not `text`."
+    },
+    {
+        "name":  "compress2",
+        "path":  "36_compress/compress2.v",
+        "mode":  "run",
+        "hint":  "A gzip stream starts with 0x1f 0x8b, a zlib stream does not. Compress with gzip so the header check and the gzip decoder both match."
+    },
+    {
+        "name":  "toml1",
+        "path":  "37_toml/toml1.v",
+        "mode":  "run",
+        "hint":  "Inside a [server] table, keys are addressed as `server.port`. Use the dotted path in doc.value."
+    },
+    {
+        "name":  "toml2",
+        "path":  "37_toml/toml2.v",
+        "mode":  "run",
+        "hint":  "toml.decode maps `max-size` to a field named `max_size` only when the field carries `@[toml: \u0027max-size\u0027]`. Add the attribute."
+    },
+    {
+        "name":  "utf8_1",
+        "path":  "38_utf8/utf8_1.v",
+        "mode":  "run",
+        "hint":  "decode_rune_at takes a byte offset that must point at the start of a rune. The euro sign starts at byte 1."
+    },
+    {
+        "name":  "utf8_2",
+        "path":  "38_utf8/utf8_2.v",
+        "mode":  "run",
+        "hint":  "`na\\x80` contains a stray continuation byte, so validate_str returns false. The assertion needs a `!`."
     }
 ]
