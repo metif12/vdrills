@@ -1,0 +1,362 @@
+[
+    {
+        "name":  "intro1",
+        "path":  "00_intro/intro1.v",
+        "mode":  "run",
+        "hint":  "Statements run top to bottom. Move the declaration of `message` above the line that prints it."
+    },
+    {
+        "name":  "intro2",
+        "path":  "00_intro/intro2.v",
+        "mode":  "run",
+        "hint":  "`os` lives in a module. Add the import at the top of the file."
+    },
+    {
+        "name":  "variables1",
+        "path":  "01_variables/variables1.v",
+        "mode":  "run",
+        "hint":  "`count` is reassigned later. Declare it with `mut`."
+    },
+    {
+        "name":  "variables2",
+        "path":  "01_variables/variables2.v",
+        "mode":  "run",
+        "hint":  "`word` was inferred as a string. Assign it a string value, not a number."
+    },
+    {
+        "name":  "variables3",
+        "path":  "01_variables/variables3.v",
+        "mode":  "run",
+        "hint":  "`:=` creates a second variable with the same name. Use `=` (or `+=`) to update the existing one."
+    },
+    {
+        "name":  "functions1",
+        "path":  "02_functions/functions1.v",
+        "mode":  "run",
+        "hint":  "The body computes the answer but never hands it back. Use `return`."
+    },
+    {
+        "name":  "functions2",
+        "path":  "02_functions/functions2.v",
+        "mode":  "run",
+        "hint":  "Each parameter needs its own type: `a int, b int`."
+    },
+    {
+        "name":  "functions3",
+        "path":  "02_functions/functions3.v",
+        "mode":  "run",
+        "hint":  "The signature promises two values. Return both the division and the modulo result."
+    },
+    {
+        "name":  "if1",
+        "path":  "03_if/if1.v",
+        "mode":  "run",
+        "hint":  "The second branch is unreachable because it checks a stricter condition than the first. A B is 80 to 89."
+    },
+    {
+        "name":  "if2",
+        "path":  "03_if/if2.v",
+        "mode":  "run",
+        "hint":  "An `if` expression must produce a value in every case. Add the missing `else` branch."
+    },
+    {
+        "name":  "primitives1",
+        "path":  "04_primitives/primitives1.v",
+        "mode":  "run",
+        "hint":  "Adding to a `u8` wraps around at 256. Convert to `int` before adding."
+    },
+    {
+        "name":  "primitives2",
+        "path":  "04_primitives/primitives2.v",
+        "mode":  "run",
+        "hint":  "0.1 + 0.2 is not exactly 0.3 in binary floating point. Compare the difference with `math.abs` against a small tolerance."
+    },
+    {
+        "name":  "primitives3",
+        "path":  "04_primitives/primitives3.v",
+        "mode":  "run",
+        "hint":  "Strings cannot be changed in place. Build a new string from the rune and the rest of the original."
+    },
+    {
+        "name":  "arrays1",
+        "path":  "05_arrays/arrays1.v",
+        "mode":  "run",
+        "hint":  "The valid indexes are 0, 1 and 2. Use `len - 1` for the last element."
+    },
+    {
+        "name":  "arrays2",
+        "path":  "05_arrays/arrays2.v",
+        "mode":  "run",
+        "hint":  "The end index is exclusive. To include index 3, the slice must end at 4."
+    },
+    {
+        "name":  "vecs1",
+        "path":  "06_vecs/vecs1.v",
+        "mode":  "run",
+        "hint":  "Use `\u003c\u003c` on a mutable array. Add `mut` to the declaration."
+    },
+    {
+        "name":  "vecs2",
+        "path":  "06_vecs/vecs2.v",
+        "mode":  "run",
+        "hint":  "`total = n` replaces the sum each time. Accumulate with `+=`."
+    },
+    {
+        "name":  "vecs3",
+        "path":  "06_vecs/vecs3.v",
+        "mode":  "run",
+        "hint":  "`it % 2 == 1` keeps odd numbers. Keep the even ones instead."
+    },
+    {
+        "name":  "maps1",
+        "path":  "07_maps/maps1.v",
+        "mode":  "run",
+        "hint":  "The key `alan` is missing, so the `or` block runs. Its value should be 0, not 99."
+    },
+    {
+        "name":  "maps2",
+        "path":  "07_maps/maps2.v",
+        "mode":  "run",
+        "hint":  "The goal says to remove bob, but the code deletes ada. Delete the right key."
+    },
+    {
+        "name":  "structs1",
+        "path":  "08_structs/structs1.v",
+        "mode":  "run",
+        "hint":  "`Point` has no field named `z`. Set `y` instead."
+    },
+    {
+        "name":  "structs2",
+        "path":  "08_structs/structs2.v",
+        "mode":  "run",
+        "hint":  "The struct field is read-only. Put `value` inside a `mut:` section."
+    },
+    {
+        "name":  "structs3",
+        "path":  "08_structs/structs3.v",
+        "mode":  "run",
+        "hint":  "The receiver `c` is immutable inside the method. Declare it as `mut c Counter`."
+    },
+    {
+        "name":  "structs4",
+        "path":  "08_structs/structs4.v",
+        "mode":  "run",
+        "hint":  "`Dog` currently has a named field `animal`. Embed `Animal` directly and initialize it as `Animal: Animal{...}`."
+    },
+    {
+        "name":  "enums1",
+        "path":  "09_enums/enums1.v",
+        "mode":  "run",
+        "hint":  "A match over an enum must cover every variant. Add the `.west` branch to `turn_right`."
+    },
+    {
+        "name":  "enums2",
+        "path":  "09_enums/enums2.v",
+        "mode":  "run",
+        "hint":  "Inside a `Rect` arm only `Rect` fields exist. Use `s.width * s.height` instead of `s.radius`."
+    },
+    {
+        "name":  "strings1",
+        "path":  "10_strings/strings1.v",
+        "mode":  "run",
+        "hint":  "Only `${...}` is interpolated in this V version. Change `$name` and `$year` to `${name}` and `${year}`."
+    },
+    {
+        "name":  "strings2",
+        "path":  "10_strings/strings2.v",
+        "mode":  "run",
+        "hint":  "Trim the line before splitting it. `cleaned` should be `line.trim_space()`."
+    },
+    {
+        "name":  "strings3",
+        "path":  "10_strings/strings3.v",
+        "mode":  "run",
+        "hint":  "Builder methods mutate the builder. Declare it with `mut sb := strings.new_builder(32)`."
+    },
+    {
+        "name":  "modules1",
+        "path":  "11_modules/modules1",
+        "mode":  "run",
+        "hint":  "Functions from an imported module are called through the module name. Use `greeting.hello(\u0027V\u0027)`."
+    },
+    {
+        "name":  "modules2",
+        "path":  "11_modules/modules2",
+        "mode":  "run",
+        "hint":  "A function used from another module must be exported. Add `pub` before `fn average` in the stats module."
+    },
+    {
+        "name":  "options1",
+        "path":  "12_options/options1.v",
+        "mode":  "run",
+        "hint":  "`?int` signals absence with `none`, not a fake number. Return `none` when the key is missing."
+    },
+    {
+        "name":  "options2",
+        "path":  "12_options/options2.v",
+        "mode":  "run",
+        "hint":  "An optional must be unwrapped. Use `if n := ...` when you need the value and `or { -1 }` for the fallback."
+    },
+    {
+        "name":  "results1",
+        "path":  "13_results/results1.v",
+        "mode":  "run",
+        "hint":  "`error(...)` can only be returned from a result function. Change the return type of `check_age` to `!int`."
+    },
+    {
+        "name":  "results2",
+        "path":  "13_results/results2.v",
+        "mode":  "run",
+        "hint":  "Handle the result inside the loop. Use `to_int(v) or { 0 }` so a bad value counts as 0."
+    },
+    {
+        "name":  "results3",
+        "path":  "13_results/results3.v",
+        "mode":  "run",
+        "hint":  "`!` propagates a failure, but you have to write it. Change `h := half(n)` to `h := half(n)!`."
+    },
+    {
+        "name":  "generics1",
+        "path":  "14_generics/generics1.v",
+        "mode":  "run",
+        "hint":  "Make the function generic. In this V version the syntax is `fn first[T](items []T) T`."
+    },
+    {
+        "name":  "generics2",
+        "path":  "14_generics/generics2.v",
+        "mode":  "run",
+        "hint":  "A method on a generic struct repeats the type parameter in its receiver. Change `Box` to `Box[T]`."
+    },
+    {
+        "name":  "interfaces1",
+        "path":  "15_interfaces/interfaces1.v",
+        "mode":  "run",
+        "hint":  "A struct implements an interface when its method names match. Rename `surface` to `area`."
+    },
+    {
+        "name":  "interfaces2",
+        "path":  "15_interfaces/interfaces2.v",
+        "mode":  "run",
+        "hint":  "The function should accept the interface, not one concrete struct. Change the parameter of `speak_twice` to `Speaker`."
+    },
+    {
+        "name":  "closures1",
+        "path":  "16_closures/closures1.v",
+        "mode":  "run",
+        "hint":  "A function literal declares its return type. Make `add` read `fn (a int, b int) int`."
+    },
+    {
+        "name":  "closures2",
+        "path":  "16_closures/closures2.v",
+        "mode":  "run",
+        "hint":  "V closures list captured names in square brackets. Change the inner literal to `fn [n] (x int) int`."
+    },
+    {
+        "name":  "iteration1",
+        "path":  "17_iteration/iteration1.v",
+        "mode":  "run",
+        "hint":  "A range `0 .. n` already stops before `n`. Use `0 .. numbers.len` so the last element is included."
+    },
+    {
+        "name":  "match1",
+        "path":  "18_match/match1.v",
+        "mode":  "run",
+        "hint":  "Match arms with ranges include both ends. Fix the tens range so 99 is covered."
+    },
+    {
+        "name":  "testing1",
+        "path":  "19_testing/testing1_test.v",
+        "mode":  "test",
+        "hint":  "V only runs functions named test_... from _test.v files. Rename the check function."
+    },
+    {
+        "name":  "testing2",
+        "path":  "19_testing/testing2_test.v",
+        "mode":  "test",
+        "hint":  "One test passes but the single-element test fails. Start lo from the first list element."
+    },
+    {
+        "name":  "concurrency1",
+        "path":  "20_concurrency/concurrency1.v",
+        "mode":  "run",
+        "hint":  "spawn returns a thread handle, not the result. Call wait() on it to get the value."
+    },
+    {
+        "name":  "concurrency2",
+        "path":  "20_concurrency/concurrency2.v",
+        "mode":  "run",
+        "hint":  "The channel carries ints. Send an int from the worker."
+    },
+    {
+        "name":  "concurrency3",
+        "path":  "20_concurrency/concurrency3.v",
+        "mode":  "run",
+        "hint":  "The consumer breaks early. Drain the channel until it is closed."
+    },
+    {
+        "name":  "concurrency4",
+        "path":  "20_concurrency/concurrency4.v",
+        "mode":  "run",
+        "hint":  "Writes to shared variables need lock, not rlock."
+    },
+    {
+        "name":  "json1",
+        "path":  "21_json/json1.v",
+        "mode":  "run",
+        "hint":  "json2 matches field names exactly. Rename host_name to hostname."
+    },
+    {
+        "name":  "json2",
+        "path":  "21_json/json2.v",
+        "mode":  "run",
+        "hint":  "json2.encode needs the whole struct, not one field."
+    },
+    {
+        "name":  "comptime1",
+        "path":  "22_comptime/comptime1.v",
+        "mode":  "run",
+        "hint":  "$if T is ... must check for int, not string."
+    },
+    {
+        "name":  "comptime2",
+        "path":  "22_comptime/comptime2.v",
+        "mode":  "run",
+        "hint":  "Inside $for, use field.name instead of the struct\u0027s name."
+    },
+    {
+        "name":  "memory1",
+        "path":  "23_memory/memory1.v",
+        "mode":  "run",
+        "hint":  "The swap overwrites one value before saving it. Keep a temporary copy."
+    },
+    {
+        "name":  "memory2",
+        "path":  "23_memory/memory2.v",
+        "mode":  "run",
+        "hint":  "Pointer writes must be inside an unsafe block."
+    },
+    {
+        "name":  "c_interop1",
+        "path":  "24_c_interop/c_interop1.v",
+        "mode":  "run",
+        "hint":  "Declare fn C.sqrt(x f64) f64 so V knows the C signature."
+    },
+    {
+        "name":  "quiz1",
+        "path":  "25_quizzes/quiz1.v",
+        "mode":  "run",
+        "hint":  "Check divisibility by both 3 and 5 before the single cases."
+    },
+    {
+        "name":  "quiz2",
+        "path":  "25_quizzes/quiz2.v",
+        "mode":  "run",
+        "hint":  "A repeated word overwrites its count. Increment the map entry."
+    },
+    {
+        "name":  "quiz3",
+        "path":  "25_quizzes/quiz3.v",
+        "mode":  "run",
+        "hint":  "1 .. 3 stops before 3. Use a range that includes 3."
+    }
+]
