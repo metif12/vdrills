@@ -21,6 +21,12 @@ jobs:
         run: v -o vdrills src
       - name: CLI tests
         run: v test src
+      - name: Prepare SQLite for the SQLite track (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $vroot = Split-Path (Get-Command v).Source
+          v run "$vroot/vlib/db/sqlite/install_thirdparty_sqlite.vsh"
       - name: Validate every exercise and solution
         run: v run tools/validate.v
       - name: End-to-end smoke test

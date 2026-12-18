@@ -114,6 +114,15 @@ fn validate_exercise(root string, ex Exercise) !Outcome {
 		note = 'solution exit code ${after.exit_code}'
 		if after.exit_code == 0 && has_marker(work) {
 			note = 'solution still contains the I AM NOT DONE marker'
+		} else {
+			trimmed := after.output.trim_space()
+			if trimmed != '' {
+				mut first_line := trimmed.split('\n')[0]
+				if first_line.len > 160 {
+					first_line = first_line[..160] + '...'
+				}
+				note += ': ' + first_line
+			}
 		}
 	}
 	return Outcome{
